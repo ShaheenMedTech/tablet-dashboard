@@ -1,5 +1,5 @@
 // Offline cache for the tablet dashboard. Bump VERSION after editing files.
-var VERSION = 'dash-v1';
+var VERSION = 'dash-v2';
 var FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', function (e) {
