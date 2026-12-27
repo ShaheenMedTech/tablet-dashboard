@@ -146,27 +146,35 @@
   }
 
   /* Echo Show view (?echo): read from across the room, no shortcuts */
-  .echo #app { padding: 2.4vmin 3vmin; gap: 2vmin; }
-  .echo .main { -webkit-flex-direction: column; flex-direction: column; }
+  .echo { --bg: #060b1a; --card: rgba(13, 24, 56, 0.72); --line: rgba(76, 201, 232, 0.22); --text: #f5f7ff; --muted: #8f9ac4; --accent: #4cc9e8; --accent2: #4cc9e8; }
+  .echo body { background: radial-gradient(ellipse at 50% 35%, #0f1c44 0%, var(--bg) 75%), var(--bg); }
+  .echo #app { padding: 2.4vmin 3vmin; gap: 0; }
+  .echo .main { -webkit-flex-direction: column; flex-direction: column; gap: 0; }
+  .echo .clock-side::before { content: ""; grid-area: brand; -webkit-align-self: start; align-self: start; justify-self: end; width: 47vmin; height: 14.3vmin; background: url(icons/brand.svg) left center / contain no-repeat; }
+  .echo .prayers::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 10vmin; background: url(icons/ecg.svg) center / 100% 100% no-repeat; }
+  .echo .prayers { position: relative; margin-top: 10vmin; }
   .echo .clock-side {
     -webkit-flex: 1; flex: 1; min-height: 0;
-    display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); grid-template-rows: 1fr auto;
-    grid-template-areas: "time next" "dates next";
+    display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto;
+    grid-template-areas: "brand next" "time next" "dates next";
     -webkit-align-items: center; align-items: center; justify-items: center;
-    padding: 2vmin 3vmin 3vmin; column-gap: 3vmin;
+    padding: 2vmin; column-gap: 3vmin;
   }
-  .echo .time { grid-area: time; font-size: 26vmin; -webkit-align-self: end; align-self: end; }
+  .echo .time { grid-area: time; font-family: Roboto, sans-serif; font-size: 28vmin; }
   .echo .time .side { margin-left: 2vmin; }
   .echo .time .sec, .echo .time .ampm { font-size: 7vmin; }
-  .echo .dates { grid-area: dates; margin: 1vmin 0 2vmin; }
+  .echo .dates { grid-area: dates; margin: 0 0 1vmin; line-height: 1.35; }
   .echo .gdate { font-size: 5vmin; }
-  .echo .hdate { font-size: 4.4vmin; margin-top: 1vmin; }
+  .echo .hdate { font-size: 4.4vmin; margin-top: 0; }
   .echo .next {
     grid-area: next; margin: 0; width: 100%; height: 100%; border-radius: 3vmin;
     display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column;
     -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center;
     line-height: 1.25;
   }
+  .echo .next { background: linear-gradient(180deg, rgba(76,201,232,0.16), rgba(76,201,232,0.05)); border-color: rgba(76,201,232,0.5); }
+  .echo .prow.nextp { background: rgba(76,201,232,0.2); border-color: #4cc9e8; }
+  .echo .prow.current { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.22); }
   .echo .next .lbl, .echo .next .at { font-size: 4vmin; color: #a9b4e0; }
   .echo .next b { font-size: 11vmin; color: #fff; }
   .echo .next .cd { direction: rtl; white-space: nowrap; font-size: 12.5vmin; font-weight: 500; margin: 0 0 1vmin; line-height: 1.2; }

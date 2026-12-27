@@ -1,6 +1,6 @@
 // Offline cache for the tablet dashboard. Bump VERSION after editing files.
-var VERSION = 'dash-v4';
-var FILES = ['./', 'index.html', 'echo/', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+var VERSION = 'dash-v5';
+var FILES = ['./', 'index.html', 'echo/', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/brand.svg', 'icons/ecg.svg'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(FILES); }));
